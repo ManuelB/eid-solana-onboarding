@@ -1,0 +1,381 @@
+% !TEX program = pdflatex
+% Rahmenvertrag eID-Onboarding (Open-House-Bedingungen)
+% Diese Datei enthaelt bewusst keine personenbezogenen Angaben.
+% Gebaut wird ueber vertrag/build.sh; build/meta.tex wird dabei erzeugt.
+\documentclass[11pt,a4paper,parskip=half-,headings=small]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{scrlayer-scrpage}
+\usepackage{embedfile}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\input{build/meta.tex}
+
+\title{Rahmenvertrag über eID-gestütztes Onboarding mit Vergütung über einen Smart Contract}
+\author{}
+\date{}
+\hypersetup{
+  pdftitle={Rahmenvertrag eID-Onboarding (Open-House-Bedingungen), Fassung \Fassung},
+  pdfsubject={Vertragsbedingungen mit eingebettetem Smart-Contract-Quelltext},
+  pdfkeywords={eID, OpenPGP, Solana, EURC, Open House, Smart Contract},
+  pdflang={de-DE}
+}
+
+% ---- eingebettete Dateien (Bestandteil des signierten Dokuments) ----
+\embedfile[filespec={lib.rs},desc={Anlage 4: Smart-Contract-Quelltext (Rust/Anchor)},mimetype={text/plain}]{build/embed/lib.rs}
+\embedfile[filespec={workspace-Cargo.toml},desc={Anlage 4: Workspace-Manifest (Build-Profil)},mimetype={text/plain}]{build/embed/workspace-Cargo.toml}
+\embedfile[filespec={programm-Cargo.toml},desc={Anlage 4: Build-Manifest des Programms},mimetype={text/plain}]{build/embed/programm-Cargo.toml}
+\embedfile[filespec={Cargo.lock},desc={Anlage 4: Abhaengigkeitsstaende (Cargo.lock)},mimetype={text/plain}]{build/embed/Cargo.lock}
+\embedfile[filespec={Anchor.toml},desc={Anlage 4: Anchor-Konfiguration},mimetype={text/plain}]{build/embed/Anchor.toml}
+\embedfile[filespec={vertrag.tex},desc={Vertragstext (LaTeX-Quelle dieses Dokuments)},mimetype={text/plain}]{build/embed/vertrag.tex}
+\embedfile[filespec={MANIFEST.sha256},desc={Anlage 3: Pruefsummenverzeichnis; SHA-256 dieser Datei = terms_hash},mimetype={text/plain}]{build/embed/MANIFEST.sha256}
+
+% ---- Layout ----
+\setkomafont{disposition}{\rmfamily\bfseries}
+\clearpairofpagestyles
+\ofoot{\footnotesize Seite \pagemark}
+\ifoot{\footnotesize Rahmenvertrag eID-Onboarding · Fassung \Fassung}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=*,itemsep=0.35em,topsep=0.3em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=*,itemsep=0.15em,topsep=0.15em}
+\newcounter{para}
+\newcommand{\Para}[1]{\refstepcounter{para}\section*{§\,\thepara\quad #1}}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\hash}[1]{{\ttfamily\footnotesize #1}}
+\definecolor{feld}{gray}{0.95}
+\newcommand{\Feld}[2]{\TextField[name=#1,width=\linewidth,height=1.7em,bordercolor={0.55 0.55 0.55},backgroundcolor={0.96 0.96 0.96},borderwidth=0.5,charsize=9pt,maxlen=#2]{}}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{7.2}{8.6}\selectfont,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt, xleftmargin=1.6em,
+  showstringspaces=false, tabsize=4, frame=none
+}
+
+\emergencystretch=1.5em
+\begin{document}
+\begin{Form}
+
+\begin{center}
+  {\LARGE\bfseries Rahmenvertrag\par}
+  \vspace{0.4em}
+  {\large über eID-gestütztes Onboarding mit Vergütung über einen Smart Contract\par}
+  \vspace{0.4em}
+  {\normalsize Einheitliche Bedingungen im Open-House-Modell · Fassung \Fassung\par}
+\end{center}
+\vspace{0.6em}
+
+\noindent\textbf{Vorbemerkung.} Der Auftraggeber möchte, dass seine Mitarbeiter
+über einen mit dem Online-Ausweis beglaubigten OpenPGP-Schlüssel und über eine
+eigene Solana-Wallet für den Euro-Stablecoin EURC verfügen. Er vergütet
+Dienstleister, die Mitarbeiter dabei erfolgreich begleiten, mit einem festen
+Betrag je Mitarbeiter. Die Vergütung wird über ein Programm auf der
+Solana-Blockchain (Smart Contract) treuhänderisch hinterlegt und ausgezahlt.
+Dieses Dokument enthält bewusst keine personenbezogenen Angaben; die Parteien
+werden durch ihre qualifizierten elektronischen Signaturen und durch die im
+Parameterblatt (Anlage~1) genannten Blockchain-Adressen bestimmt.
+
+\Para{Parteien, Vertragsschluss, Open-House-Modell}
+\begin{enumerate}
+  \item \textbf{Auftraggeber} ist die Person, die dieses Dokument als
+    Anbietende qualifiziert elektronisch signiert und deren Adresse im
+    Parameterblatt als Auftraggeber-Adresse eingetragen ist.
+  \item \textbf{Dienstleister} ist jede Person, die diesen Bedingungen
+    beitritt, indem sie dieses Dokument ebenfalls qualifiziert elektronisch
+    signiert und dem Auftraggeber ihre Auszahlungsadresse mitteilt (Eintrag im
+    Parameterblatt oder gesonderte Mitteilung in Textform).
+  \item Der Vertrag kommt zwischen dem Auftraggeber und dem jeweiligen
+    Dienstleister zustande, sobald beide Signaturen vorliegen und der
+    Auftraggeber im Programm eine Vertragsinstanz zugunsten der
+    Auszahlungsadresse des Dienstleisters angelegt hat (§\,5 Abs.~1). Ein
+    Anspruch auf Anlage einer Vertragsinstanz besteht nicht.
+  \item Der Auftraggeber bietet den Vertragsschluss allen Dienstleistern zu
+    denselben, nicht verhandelbaren Bedingungen an. Der Vertrag begründet keine
+    Exklusivität und keine Verpflichtung des Auftraggebers, eine bestimmte
+    Zahl von Onboardings abzunehmen oder Mitarbeiter zuzuweisen.
+  \item Der Dienstleister erklärt, bei Abschluss dieses Vertrags in Ausübung
+    seiner gewerblichen oder selbständigen beruflichen Tätigkeit zu handeln
+    (§\,14 BGB). Er erbringt seine Leistungen selbständig und weisungsfrei; ein
+    Arbeitsverhältnis wird nicht begründet.
+\end{enumerate}
+
+\Para{Begriffe}
+\begin{enumerate}
+  \item \textbf{Mitarbeiter} ist jede beim Auftraggeber beschäftigte Person,
+    die freiwillig am Onboarding teilnimmt.
+  \item \textbf{eID-Beglaubigung} ist die Beglaubigung der Namens-Kennung
+    eines OpenPGP-Schlüssels durch einen Beglaubigungsdienst, der die Identität
+    des Schlüsselinhabers anhand der Online-Ausweisfunktion eines amtlichen
+    Ausweisdokuments prüft. Die Parteien erkennen hierfür den im Auftrag des
+    Bundesamts für Sicherheit in der Informationstechnik betriebenen Dienst
+    unter \code{pgp.governikus.de} sowie gleichwertige, vom Auftraggeber in
+    Textform zugelassene Dienste an.
+  \item \textbf{EURC} ist der auf Euro lautende E-Geld-Token mit der
+    Mint-Adresse\\ \code{\EurcMint}\\ im Netzwerk \Netzwerk.
+  \item \textbf{Wallet} ist ein Solana-Schlüsselpaar, dessen privaten
+    Schlüssel ausschließlich der Mitarbeiter kontrolliert, einschließlich des
+    zugehörigen Token-Kontos für EURC (Associated Token Account).
+  \item \textbf{Onboarding-Erklärung} ist die vom Mitarbeiter mit seinem
+    beglaubigten OpenPGP-Schlüssel signierte Erklärung nach dem Muster in
+    Anlage~2. \textbf{Nachweis-Hash} ist der SHA-256-Wert der signierten
+    Erklärung in der Form, in der sie dem Auftraggeber als Datei übermittelt
+    wurde.
+  \item \textbf{Programm} ist das in Anlage~4 wiedergegebene und in dieses
+    Dokument eingebettete Solana-Programm mit der Programm-Adresse\\
+    \code{\ProgramId}.\\ \textbf{Vertragsinstanz} ist das vom Auftraggeber im
+    Programm angelegte Konto (\code{Agreement}), das die Parameter des
+    einzelnen Vertragsverhältnisses und das zugehörige Treuhandkonto
+    (\code{Vault}) bestimmt.
+\end{enumerate}
+
+\Para{Leistung des Dienstleisters}
+\begin{enumerate}
+  \item Der Dienstleister begleitet Mitarbeiter bis zum erfolgreichen
+    Onboarding. Ein Onboarding ist \textbf{erfolgreich}, wenn sämtliche
+    folgenden Voraussetzungen erfüllt sind:
+    \begin{enumerate}
+      \item Der Mitarbeiter verfügt über einen OpenPGP-Schlüssel, dessen
+        Namens-Kennung eine gültige eID-Beglaubigung trägt.
+      \item Der Mitarbeiter hat selbst eine Wallet erzeugt; das zugehörige
+        EURC-Token-Konto besteht.
+      \item Der Mitarbeiter hat dem Auftraggeber die Wallet-Adresse durch eine
+        Onboarding-Erklärung mitgeteilt, deren Signatur mit dem Schlüssel
+        nach Buchstabe~a gültig ist.
+      \item Der Dienstleister hat das Onboarding innerhalb der
+        Einreichungsfrist mit der Wallet-Adresse und dem Nachweis-Hash im
+        Programm eingereicht.
+    \end{enumerate}
+  \item Der Dienstleister darf private Schlüssel, Wiederherstellungsphrasen,
+    PINs und Passphrasen der Mitarbeiter weder erheben noch einsehen, speichern
+    oder für diese verwahren. Er darf Schlüssel und Wallets nicht anstelle des
+    Mitarbeiters erzeugen.
+  \item Je Mitarbeiter wird nur ein Onboarding vergütet. Dies gilt auch, wenn
+    mehrere Dienstleister denselben Mitarbeiter einreichen; maßgeblich ist die
+    zeitlich erste erfolgreiche Einreichung.
+  \item Der Dienstleister trägt seine Aufwendungen selbst, einschließlich der
+    Netzwerkgebühren seiner Transaktionen und der Kontomiete (Rent) der von ihm
+    angelegten Einreichungskonten.
+\end{enumerate}
+
+\Para{Vergütung}
+\begin{enumerate}
+  \item Der Dienstleister erhält für jedes erfolgreiche Onboarding eine
+    pauschale Vergütung von \textbf{50,00~Euro}. Die Vergütung ist
+    erfolgsabhängig; für nicht erfolgreiche Onboardings wird nichts geschuldet.
+  \item Die Vergütung wird in EURC im Nennwert von 1~EURC je 1~Euro geleistet,
+    somit \textbf{50~EURC} (50\,000\,000 Basiseinheiten) je erfolgreichem
+    Onboarding. Mit der Gutschrift auf dem EURC-Token-Konto der
+    Auszahlungsadresse ist der Vergütungsanspruch erfüllt; die Parteien
+    vereinbaren die Leistung in EURC an Erfüllungs statt. Kursabweichungen des
+    EURC gegenüber dem Euro nach der Gutschrift gehen nicht zulasten des
+    Auftraggebers.
+  \item Die Vergütung ist ein Bruttobetrag und schließt eine etwa anfallende
+    gesetzliche Umsatzsteuer ein. Der Dienstleister rechnet die erhaltenen
+    Vergütungen mindestens kalendermonatlich durch eine den gesetzlichen
+    Anforderungen genügende Rechnung ab; die Auszahlung über das Programm ist
+    hiervon nicht abhängig.
+  \item Ist die Auszahlung über das Programm aus Gründen, die keine Partei zu
+    vertreten hat, länger als 30~Tage nicht möglich (insbesondere Ausfall des
+    Netzwerks, Sperrung oder Einstellung des EURC), zahlt der Auftraggeber
+    fällige Vergütungen in Euro durch Überweisung auf ein vom Dienstleister
+    benanntes Konto.
+\end{enumerate}
+
+\Para{Abwicklung über das Programm}
+\begin{enumerate}
+  \item \textbf{Vertragsinstanz.} Der Auftraggeber legt die Vertragsinstanz
+    mit folgenden Parametern an: Vergütung je Onboarding 50\,000\,000
+    Basiseinheiten EURC, Prüffrist 1\,209\,600 Sekunden (14~Tage), Höchstzahl
+    und Einreichungsfrist nach Parameterblatt, Verweis \code{terms\_hash} auf
+    diese Vertragsfassung nach Abs.~9. Der Dienstleister prüft die Parameter
+    vor seiner ersten Einreichung; mit der ersten Einreichung erkennt er sie
+    als vertragsgemäß an.
+  \item \textbf{Deckung.} Der Auftraggeber hinterlegt EURC im Treuhandkonto
+    der Vertragsinstanz. Eine Einreichung ist nur möglich, soweit das
+    Treuhandkonto die Vergütung für alle offenen Einreichungen deckt; der
+    Betrag ist bis zur Entscheidung über die Einreichung reserviert und dem
+    Zugriff des Auftraggebers entzogen. Nicht reservierte Beträge kann der
+    Auftraggeber jederzeit abziehen.
+  \item \textbf{Prüfung.} Der Auftraggeber prüft jede Einreichung innerhalb
+    der Prüffrist. Bestätigt er sie, zahlt das Programm die Vergütung
+    unmittelbar an den Dienstleister aus.
+  \item \textbf{Ablehnung.} Der Auftraggeber darf eine Einreichung nur
+    ablehnen, wenn eine Voraussetzung nach §\,3 Abs.~1 nicht erfüllt ist, die
+    eingereichte Person kein Mitarbeiter ist, für sie bereits ein Onboarding
+    vergütet wurde oder der Nachweis-Hash nicht mit der ihm vorliegenden
+    Onboarding-Erklärung übereinstimmt. Er teilt dem Dienstleister den Grund
+    binnen drei Werktagen nach der Ablehnung in Textform mit.
+  \item \textbf{Abnahmefiktion.} Lehnt der Auftraggeber eine Einreichung
+    nicht innerhalb der Prüffrist ab, gilt sie als bestätigt; der
+    Dienstleister kann die Auszahlung dann selbst über das Programm auslösen.
+    Ansprüche auf Rückzahlung von Vergütungen für tatsächlich nicht
+    erfolgreiche Onboardings bleiben unberührt.
+  \item \textbf{Nachbesserung.} Nach einer Ablehnung kann der Dienstleister
+    das Onboarding innerhalb der Einreichungsfrist nach Behebung des Mangels
+    erneut einreichen, je Mitarbeiter insgesamt höchstens dreimal.
+  \item \textbf{Beendigung der Instanz.} Der Auftraggeber kann die
+    Vertragsinstanz erst schließen, wenn die Einreichungsfrist abgelaufen und
+    keine Einreichung mehr offen ist. Ein Restguthaben fließt an ihn zurück.
+  \item \textbf{Unveränderlichkeit.} Der Auftraggeber stellt sicher, dass das
+    unter der Programm-Adresse ausgeführte Programm dem Quelltext der Anlage~4
+    entspricht und während der Vertragslaufzeit nicht ohne Zustimmung des
+    Dienstleisters in Textform geändert wird.
+  \item \textbf{Zuordnung.} Das Feld \code{terms\_hash} der Vertragsinstanz
+    enthält den SHA-256-Wert des eingebetteten Prüfsummenverzeichnisses
+    (Anlage~3):\\ \hash{\TermsHash}
+  \item \textbf{Rangfolge.} Das Programm ist ein Mittel zur Abwicklung dieses
+    Vertrags. Weicht sein Verhalten von diesem Vertragstext ab oder führt eine
+    Fehlfunktion zu einer Über- oder Unterzahlung, ist der Vertragstext
+    maßgeblich; die Parteien gleichen die Abweichung unverzüglich außerhalb
+    des Programms aus.
+\end{enumerate}
+
+\Para{Datenschutz und Vertraulichkeit}
+\begin{enumerate}
+  \item In der Blockchain werden ausschließlich Adressen, Beträge,
+    Zeitstempel, Statusangaben und Hashwerte gespeichert. Namen,
+    Ausweisdaten, E-Mail-Adressen, OpenPGP-Fingerabdrücke und sonstige
+    Klartextangaben über Mitarbeiter dürfen von keiner Partei in Transaktionen
+    oder Konten des Netzwerks geschrieben werden.
+  \item Den Parteien ist bekannt, dass Wallet-Adressen pseudonyme Daten sind,
+    die im Netzwerk dauerhaft öffentlich einsehbar bleiben und nicht gelöscht
+    werden können. Der Auftraggeber informiert die Mitarbeiter hierüber vor
+    der Teilnahme und stellt die Freiwilligkeit der Teilnahme sicher.
+  \item Der Dienstleister verarbeitet personenbezogene Daten der Mitarbeiter
+    nur, soweit dies zur Durchführung des Onboardings erforderlich ist, erhebt
+    keine Ausweisdaten und löscht die Daten spätestens 30~Tage nach Abschluss
+    des jeweiligen Onboardings, soweit keine gesetzlichen
+    Aufbewahrungspflichten entgegenstehen. Soweit der Dienstleister Daten im
+    Auftrag des Auftraggebers verarbeitet, schließen die Parteien vor Beginn
+    der Verarbeitung eine Vereinbarung nach Art.~28 DSGVO.
+  \item Die Parteien behandeln nicht öffentliche Informationen der jeweils
+    anderen Partei und der Mitarbeiter vertraulich; dies gilt drei Jahre über
+    das Vertragsende hinaus.
+\end{enumerate}
+
+\Para{Risiken und Haftung}
+\begin{enumerate}
+  \item Jede Partei ist für die sichere Verwahrung ihrer eigenen Schlüssel
+    verantwortlich. Zahlungen an die im Programm hinterlegte
+    Auszahlungsadresse wirken auch dann schuldbefreiend, wenn der
+    Dienstleister den Zugriff auf diese Adresse verloren hat.
+  \item Die Parteien haften unbeschränkt bei Vorsatz und grober
+    Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des
+    Körpers oder der Gesundheit. Bei leicht fahrlässiger Verletzung
+    wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen,
+    vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte
+    Fahrlässigkeit ausgeschlossen.
+  \item Keine Partei haftet der anderen für Störungen des Netzwerks, für
+    Maßnahmen des Emittenten des EURC oder für Wertabweichungen des EURC,
+    soweit sie diese nicht zu vertreten hat. §\,4 Abs.~4 bleibt unberührt.
+\end{enumerate}
+
+\Para{Laufzeit und Kündigung}
+\begin{enumerate}
+  \item Der Vertrag beginnt mit seinem Zustandekommen nach §\,1 Abs.~3 und
+    endet mit Ablauf der Einreichungsfrist der Vertragsinstanz, ohne dass es
+    einer Kündigung bedarf.
+  \item Jede Partei kann den Vertrag mit einer Frist von 14~Tagen in Textform
+    kündigen. Das Recht zur Kündigung aus wichtigem Grund bleibt unberührt.
+  \item Bis zum Vertragsende eingereichte Onboardings werden nach §\,5
+    abgewickelt und vergütet.
+\end{enumerate}
+
+\Para{Schlussbestimmungen}
+\begin{enumerate}
+  \item Maßgeblich ist dieses Dokument in seiner qualifiziert elektronisch
+    signierten Fassung einschließlich der Anlagen und der eingebetteten
+    Dateien. Änderungen und Ergänzungen bedürfen der Textform und der
+    Zustimmung beider Parteien.
+  \item Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des
+    UN-Kaufrechts. Ist der Dienstleister Kaufmann, juristische Person des
+    öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist
+    ausschließlicher Gerichtsstand der Sitz des Auftraggebers.
+  \item Sollte eine Bestimmung dieses Vertrags unwirksam sein oder werden,
+    bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+\end{enumerate}
+
+\vspace{1.2em}
+\noindent\textbf{Signaturen.} Die Parteien signieren dieses Dokument mit
+qualifizierten elektronischen Signaturen im Sinne der Verordnung (EU)
+Nr.~910/2014. Name und Signaturzeitpunkt ergeben sich aus den Signaturen.
+
+\vspace{0.8em}
+\noindent
+\fbox{\begin{minipage}[t][2.6cm][t]{0.46\linewidth}\footnotesize
+  Qualifizierte elektronische Signatur\\\textbf{Auftraggeber}\end{minipage}}\hfill
+\fbox{\begin{minipage}[t][2.6cm][t]{0.46\linewidth}\footnotesize
+  Qualifizierte elektronische Signatur\\\textbf{Dienstleister}\end{minipage}}
+
+% ====================================================================
+\clearpage
+\section*{Anlage 1: Parameterblatt}
+Die Felder werden vor der jeweiligen Signatur ausgefüllt. Sie enthalten
+ausschließlich Blockchain-Adressen und Vertragsparameter, keine Namen.
+
+\newcommand{\Param}[2]{\par\vspace{0.55em}\noindent\textbf{#1}\\[0.15em]#2\par}
+\Param{Netzwerk}{\Netzwerk}
+\Param{Programm-Adresse}{\code{\ProgramId}}
+\Param{EURC-Mint-Adresse}{\code{\EurcMint}}
+\Param{Vergütung je Onboarding}{50~EURC (50\,000\,000 Basiseinheiten), fest}
+\Param{Prüffrist}{14~Tage (1\,209\,600 Sekunden), fest}
+\Param{Auftraggeber-Adresse (Solana), vom Auftraggeber auszufüllen}{\Feld{auftraggeberAdresse}{44}}
+\Param{Laufende Nummer der Vertragsinstanz, vom Auftraggeber auszufüllen}{\Feld{instanzNummer}{20}}
+\Param{Höchstzahl vergüteter Onboardings, vom Auftraggeber auszufüllen}{\Feld{hoechstzahl}{10}}
+\Param{Einreichungsfrist (Datum JJJJ-MM-TT, Ablauf 24:00 Uhr UTC), vom Auftraggeber auszufüllen}{\Feld{einreichungsfrist}{10}}
+\Param{Auszahlungsadresse des Dienstleisters (Solana), vom Dienstleister auszufüllen}{\Feld{dienstleisterAdresse}{44}}
+\vspace{0.8em}
+
+\noindent Die Adresse der Vertragsinstanz ergibt sich rechnerisch aus der
+Programm-Adresse, der Auftraggeber-Adresse, der Auszahlungsadresse und der
+laufenden Nummer der Instanz. Seeds der Ableitung: die Zeichenkette
+\code{agreement}, die Auftraggeber-Adresse, die Auszahlungsadresse und die
+Nummer als 64-Bit-Zahl in Little-Endian-Darstellung.
+
+\section*{Anlage 2: Muster der Onboarding-Erklärung}
+Der Mitarbeiter erstellt die folgende Erklärung als Textdatei, signiert sie
+mit seinem eID-beglaubigten OpenPGP-Schlüssel als Klartextsignatur
+(\code{gpg -{}-clearsign}) und übermittelt die signierte Datei unverändert als
+Dateianhang an den Auftraggeber und an den Dienstleister.
+
+\begin{lstlisting}[numbers=none,xleftmargin=0pt,basicstyle=\ttfamily\footnotesize,frame=single,framesep=6pt]
+ONBOARDING-ERKLAERUNG v1
+Vertragsinstanz: <Adresse der Vertragsinstanz>
+Wallet-Adresse:  <Solana-Adresse des Mitarbeiters>
+OpenPGP-Fingerabdruck: <Fingerabdruck des signierenden Schluessels>
+Datum (UTC): <JJJJ-MM-TT>
+Zufallswert: <32 zufaellige Hexadezimalzeichen>
+
+Ich habe die genannte Wallet selbst erzeugt und kontrolliere ihren
+privaten Schluessel allein. Ich nehme freiwillig am Onboarding teil und
+teile meinem Arbeitgeber hiermit meine Wallet-Adresse mit. Mir ist
+bekannt, dass die Wallet-Adresse und der Hashwert dieser Erklaerung
+dauerhaft oeffentlich in der Solana-Blockchain gespeichert werden.
+\end{lstlisting}
+
+\noindent Der Zufallswert verhindert, dass aus dem öffentlich gespeicherten
+Nachweis-Hash auf den Inhalt der Erklärung geschlossen werden kann.
+
+\section*{Anlage 3: Prüfsummenverzeichnis}
+SHA-256-Werte der eingebetteten Dateien. Das Verzeichnis ist als Datei
+\code{MANIFEST.sha256} eingebettet; sein eigener SHA-256-Wert ist der
+\code{terms\_hash} nach §\,5 Abs.~9.
+
+\lstinputlisting[numbers=none,xleftmargin=0pt,basicstyle=\ttfamily\fontsize{6.6}{8.4}\selectfont]{build/embed/MANIFEST.sha256}
+
+\clearpage
+\section*{Anlage 4: Quelltext des Programms}
+Der folgende Quelltext ist zusätzlich als Datei \code{lib.rs} in dieses
+Dokument eingebettet (PDF-Dateianhang), zusammen mit den für einen
+nachvollziehbaren Build erforderlichen Dateien. SHA-256 von \code{lib.rs}:\\
+\hash{\SourceHash}
+
+\lstinputlisting{build/embed/lib.rs}
+
+\end{Form}
+\end{document}

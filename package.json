@@ -1,0 +1,18 @@
+{
+  "name": "eid-onboarding-cli",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "cli": "tsx app/cli.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.2",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,36 @@
+[package]
+name = "eid_onboarding"
+version = "1.0.0"
+description = "Escrow for success-based eID onboarding rewards paid in EURC"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "eid_onboarding"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.0.2"
+anchor-spl = "1.0.2"
+
+[dev-dependencies]
+litesvm = "0.10.0"
+solana-message = "3.0.1"
+solana-transaction = "3.0.2"
+solana-signer = "3.0.0"
+solana-keypair = "3.0.1"
+solana-account = "3"
+solana-clock = "3.0.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
